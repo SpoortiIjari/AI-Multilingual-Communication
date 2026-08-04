@@ -36,3 +36,11 @@ def translate_text(db: Session, request: TranslationRequest):
     db.refresh(translation)
 
     return translation
+
+
+def translate_message(text: str, target_language: str) -> str:
+    """Translate generated content without persisting a duplicate translation record."""
+    target = LANGUAGE_CODES.get(target_language)
+    if not target or target == "en":
+        return text
+    return GoogleTranslator(source="en", target=target).translate(text)

@@ -21,6 +21,7 @@ from app.models.template import Template
 from app.api.v1 import templates
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1 import dashboard
+from app.api.v1 import ai
 
 Base.metadata.create_all(bind=engine)
 
@@ -48,6 +49,7 @@ app.include_router(analytics.router)
 app.include_router(feedback.router)
 app.include_router(templates.router)
 app.include_router(dashboard.router)
+app.include_router(ai.router)
 
 
 @app.get("/")
