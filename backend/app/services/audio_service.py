@@ -32,7 +32,4 @@ def generate_audio(text: str, language: str):
 
     tts.save(filepath)
 
-    return {
-        "message": "Audio generated successfully!",
-        "audio_file": filepath
-    }
+    return filepath

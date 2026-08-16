@@ -22,6 +22,7 @@ from app.api.v1 import templates
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1 import dashboard
 from app.api.v1 import ai
+from app.api.v1 import compliance
 
 Base.metadata.create_all(bind=engine)
 
@@ -32,7 +33,8 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173"
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -50,6 +52,7 @@ app.include_router(feedback.router)
 app.include_router(templates.router)
 app.include_router(dashboard.router)
 app.include_router(ai.router)
+app.include_router(compliance.router)
 
 
 @app.get("/")

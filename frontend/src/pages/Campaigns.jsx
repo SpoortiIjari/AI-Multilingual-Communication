@@ -18,9 +18,11 @@ function Campaigns() {
 
         try {
 
-            const response = await getCampaigns();
+            const data = await getCampaigns();
 
-            setCampaigns(response.data || []);
+            console.log(data);
+
+            setCampaigns(Array.isArray(data) ? data : data.data || []);
 
         } catch (error) {
 
@@ -51,9 +53,9 @@ function Campaigns() {
     };
 
     const filteredCampaigns = campaigns.filter((campaign) =>
-        campaign.title.toLowerCase().includes(search.toLowerCase()) ||
-        campaign.district.toLowerCase().includes(search.toLowerCase()) ||
-        campaign.category.toLowerCase().includes(search.toLowerCase())
+        campaign.title?.toLowerCase().includes(search.toLowerCase()) ||
+        campaign.district?.toLowerCase().includes(search.toLowerCase()) ||
+        campaign.category?.toLowerCase().includes(search.toLowerCase())
     );
 
     return (

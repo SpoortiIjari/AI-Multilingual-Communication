@@ -53,7 +53,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
           <div className="text-center max-w-3xl mx-auto">
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight">
-              Contact & Feedback Portal (POST /feedback/)
+              Contact & Feedback Portal
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-3">
               Directly connected to backend feedback recording endpoints.
@@ -64,7 +64,7 @@ export default function ContactPage() {
             <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Mail className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                Submit Platform Feedback (POST /feedback/)
+                Submit Platform Feedback
               </h3>
 
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">

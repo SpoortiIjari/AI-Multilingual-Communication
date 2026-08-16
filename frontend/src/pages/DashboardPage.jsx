@@ -53,7 +53,9 @@ export default function DashboardPage() {
 
         setStats(statsRes.data || { campaigns: 0, audience: 0, notifications: 0, templates: 0 });
         setAnalyticsData(analyticsRes.data);
-        setRecentCampaigns(Array.isArray(campaignsRes.data) ? campaignsRes.data : []);
+        // Backend GET /campaign/ returns { count: N, data: [...] }
+        const campaignsData = campaignsRes.data?.data ?? campaignsRes.data;
+        setRecentCampaigns(Array.isArray(campaignsData) ? campaignsData : []);
       } catch (err) {
         addToast({
           title: 'Error Loading Dashboard',

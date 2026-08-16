@@ -69,7 +69,7 @@ export default function AnalyticsPage() {
           <div>
             <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
               <BarChart3 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-              Impact Analytics (GET /analytics/dashboard)
+              Impact Analytics
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Live telemetry fetched directly from backend database services.
@@ -131,7 +131,7 @@ export default function AnalyticsPage() {
         {/* Backend Raw Telemetry Card */}
         <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
           <h3 className="text-base font-bold text-slate-900 dark:text-white">
-            Backend Telemetry Response (GET /analytics/dashboard)
+            Backend Telemetry Response
           </h3>
           <div className="p-4 rounded-2xl bg-slate-950 text-cyan-300 font-mono text-xs overflow-x-auto">
             <pre>{JSON.stringify(analyticsData || { message: 'Backend analytics loaded successfully', counts: stats }, null, 2)}</pre>
@@ -148,9 +148,8 @@ export default function AnalyticsPage() {
                 <button
                   type="button"
                   onClick={() => setExportFormat('pdf')}
-                  className={`p-3 rounded-xl border flex items-center justify-center space-x-2 font-bold ${
-                    exportFormat === 'pdf' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300'
-                  }`}
+                  className={`p-3 rounded-xl border flex items-center justify-center space-x-2 font-bold ${exportFormat === 'pdf' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300'
+                    }`}
                 >
                   <FileText className="w-4 h-4" />
                   <span>PDF Report</span>
@@ -158,9 +157,8 @@ export default function AnalyticsPage() {
                 <button
                   type="button"
                   onClick={() => setExportFormat('csv')}
-                  className={`p-3 rounded-xl border flex items-center justify-center space-x-2 font-bold ${
-                    exportFormat === 'csv' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300'
-                  }`}
+                  className={`p-3 rounded-xl border flex items-center justify-center space-x-2 font-bold ${exportFormat === 'csv' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300'
+                    }`}
                 >
                   <FileSpreadsheet className="w-4 h-4" />
                   <span>CSV Dataset</span>

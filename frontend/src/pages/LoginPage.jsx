@@ -28,6 +28,9 @@ export default function LoginPage({ initialMode = 'login' }) {
   useEffect(() => {
     setMode(initialMode);
   }, [initialMode]);
+  const goToRegister = () => {
+    navigate("/register");
+  };
   const [selectedRole, setSelectedRole] = useState('admin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -110,18 +113,16 @@ export default function LoginPage({ initialMode = 'login' }) {
               <button
                 type="button"
                 onClick={() => setMode('login')}
-                className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
-                  mode === 'login' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
-                }`}
+                className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${mode === 'login' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                  }`}
               >
                 Sign In (POST /login)
               </button>
               <button
                 type="button"
-                onClick={() => setMode('register')}
-                className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${
-                  mode === 'register' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
-                }`}
+                onClick={goToRegister}
+                className={`px-5 py-2 rounded-xl text-xs font-bold transition-all ${mode === 'register' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                  }`}
               >
                 Register (POST /register)
               </button>
@@ -143,11 +144,10 @@ export default function LoginPage({ initialMode = 'login' }) {
                       key={r.id}
                       type="button"
                       onClick={() => setSelectedRole(r.id)}
-                      className={`p-3 rounded-2xl border text-left transition-all ${
-                        isSelected
-                          ? 'bg-blue-600 text-white border-blue-400 shadow'
-                          : 'bg-slate-950/60 text-slate-400 border-slate-800 hover:bg-slate-800'
-                      }`}
+                      className={`p-3 rounded-2xl border text-left transition-all ${isSelected
+                        ? 'bg-blue-600 text-white border-blue-400 shadow'
+                        : 'bg-slate-950/60 text-slate-400 border-slate-800 hover:bg-slate-800'
+                        }`}
                     >
                       <Icon className="w-5 h-5 mb-1" />
                       <p className="text-xs font-bold leading-tight">{r.label}</p>
@@ -158,7 +158,9 @@ export default function LoginPage({ initialMode = 'login' }) {
             </div>
           )}
 
-          <form onSubmit={handleLoginSubmit} className="space-y-4">
+          <form onSubmit={handleLoginSubmit}
+            autoComplete="off"
+            className="space-y-4">
             {mode === 'register' && (
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
@@ -186,7 +188,8 @@ export default function LoginPage({ initialMode = 'login' }) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="officer@nic.in"
+                  placeholder="Enter your email"
+                  autoComplete="off"
                   className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-blue-500"
                 />
               </div>
@@ -202,6 +205,7 @@ export default function LoginPage({ initialMode = 'login' }) {
                   type="password"
                   required
                   value={password}
+                  autoComplete="new-password"
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
                   className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-blue-500"

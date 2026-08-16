@@ -18,3 +18,5 @@ node_modules/
 # OS files
 .DS_Store
 Thumbs.db
+
+backend/app/audio/alerts/*.mp3

@@ -93,7 +93,7 @@ export default function BroadcastPage() {
         <div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
             <Radio className="w-6 h-6 text-cyan-500" />
-            Broadcast Execution Center (POST /notification/ & POST /delivery/)
+            Broadcast Execution Center
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Dispatch real database campaigns to audience members via backend delivery services.
@@ -111,7 +111,7 @@ export default function BroadcastPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Select Database Campaign (GET /campaign/)
+                    Select Database Campaign
                   </label>
                   <select
                     value={selectedCampaignId}
@@ -132,7 +132,7 @@ export default function BroadcastPage() {
 
                 <div>
                   <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Select Audience Group (GET /audience/)
+                    Select Audience Group
                   </label>
                   <select
                     value={selectedAudienceId}

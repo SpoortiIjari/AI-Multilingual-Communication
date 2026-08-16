@@ -19,6 +19,9 @@ import SettingsPage from './pages/SettingsPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
+import RoleSelection from './pages/RoleSelection';
+import RegisterPage from './pages/RegisterPage';
+import ReviewPage from './pages/ReviewPage';
 
 function App() {
   return (
@@ -29,9 +32,15 @@ function App() {
             <Routes>
               {/* Public Pages */}
               <Route path="/" element={<LandingPage />} />
-              <Route path="/login" element={<LoginPage initialMode="login" />} />`r`n              <Route path="/register" element={<LoginPage initialMode="register" />} />
+              <Route path="/login" element={<LoginPage initialMode="login" />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+
+              {/* Registration: Role Selection + Per-Role Pages */}
+              <Route path="/register" element={<RoleSelection />} />
+              <Route path="/register/admin" element={<RegisterPage role="admin" />} />
+              <Route path="/register/campaign-manager" element={<RegisterPage role="campaign_manager" />} />
+              <Route path="/register/communication-officer" element={<RegisterPage role="communication_officer" />} />
 
               {/* Core Command Portal Pages */}
               <Route path="/dashboard" element={<DashboardPage />} />
@@ -43,6 +52,7 @@ function App() {
               <Route path="/emergency" element={<EmergencyPage />} />
               <Route path="/users" element={<UserManagementPage />} />
               <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/review" element={<ReviewPage />} />
 
               {/* 404 Catch All */}
               <Route path="*" element={<NotFoundPage />} />

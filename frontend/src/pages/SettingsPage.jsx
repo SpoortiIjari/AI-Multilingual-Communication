@@ -48,7 +48,7 @@ export default function SettingsPage() {
         <div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
             <Settings className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            Platform & Governance Settings (GET /profile)
+            Platform & Governance Settings
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Connected to real backend session endpoint <code>GET /profile</code>
@@ -64,9 +64,8 @@ export default function SettingsPage() {
                 <button
                   key={t.id}
                   onClick={() => setActiveTab(t.id)}
-                  className={`w-full flex items-center space-x-3 px-4 py-3 rounded-2xl text-xs font-bold transition-all ${
-                    isSelected ? 'bg-blue-600 text-white shadow' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
+                  className={`w-full flex items-center space-x-3 px-4 py-3 rounded-2xl text-xs font-bold transition-all ${isSelected ? 'bg-blue-600 text-white shadow' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{t.label}</span>

@@ -64,6 +64,7 @@ function Login() {
                                         onChange={(e) =>
                                             setEmail(e.target.value)
                                         }
+                                        autoComplete="off"
                                     />
 
                                 </div>
@@ -79,6 +80,7 @@ function Login() {
                                         onChange={(e) =>
                                             setPassword(e.target.value)
                                         }
+                                        autoComplete="current-password"
                                     />
 
                                 </div>

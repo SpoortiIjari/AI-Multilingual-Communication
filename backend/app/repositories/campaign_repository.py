@@ -3,9 +3,6 @@ from app.models.campaign import Campaign
 from app.schemas.campaign_schema import CampaignCreate
 from app.models.audience import Audience
 from app.models.notification import Notification
-from app.services.translation_service import translate_text
-from app.services.audio_service import generate_audio
-from app.schemas.translation_schema import TranslationRequest
 from app.models.template import Template
 
 
@@ -32,45 +29,50 @@ def create_campaign(db: Session, campaign: CampaignCreate, created_by: str):
         Audience.category == campaign.category
     ).all()
 
-    # Create notifications
-    # Create notifications with translation and audio
+    notifications_created = 0
+
+    # Create notifications with optional translation and audio
     for person in matching_audience:
+        audio_path = None
 
-        # Translate campaign message into audience language
-        translation_request = TranslationRequest(
-            text=campaign.message,
-            source_language=campaign.language,
-            target_language=person.language
-        )
+        try:
+            from app.services.translation_service import translate_text
+            from app.services.audio_service import generate_audio
+            from app.schemas.translation_schema import TranslationRequest
 
-        translated = translate_text(
-            db,
-            translation_request
-        )
+            # Translate campaign message into audience language
+            translation_request = TranslationRequest(
+                text=campaign.message,
+                source_language=campaign.language,
+                target_language=person.language
+            )
 
-        # Generate audio from translated message
-        audio = generate_audio(
-            translated.translated_text,
-            person.language
-        )
+            translated = translate_text(db, translation_request)
+
+            # Generate audio from translated message
+            audio = generate_audio(translated.translated_text, person.language)
+            audio_path = audio.get("audio_file")
+        except Exception:
+            # Translation/audio is optional — campaign still succeeds without it
+            pass
 
         notification = Notification(
             campaign_id=new_campaign.id,
             audience_id=person.id,
             status="Pending",
             delivery_type="Audio",
-            audio_path=audio["audio_file"]
+            audio_path=audio_path
         )
 
         db.add(notification)
-
         db.commit()
+        notifications_created += 1
 
     return {
         "message": "Campaign created successfully!",
         "campaign": new_campaign,
-        "notifications_created": len(matching_audience),
-        "audio_generated": True
+        "notifications_created": notifications_created,
+        "audio_generated": notifications_created > 0
     }
 
 

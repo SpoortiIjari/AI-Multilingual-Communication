@@ -50,13 +50,7 @@ export default function PublicLayout({ children }) {
             >
               Official Sign In
             </button>
-            <button
-              onClick={() => navigate('/dashboard')}
-              className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white text-xs font-bold shadow-lg shadow-blue-600/25 transition-all transform active:scale-95"
-            >
-              <span>Command Center</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+
           </div>
         </div>
       </header>

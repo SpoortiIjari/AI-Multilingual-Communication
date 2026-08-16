@@ -56,7 +56,16 @@ export default function CampaignsPage() {
     setLoading(true);
     try {
       const response = await campaignAPI.getAll();
-      setCampaigns(Array.isArray(response.data) ? response.data : []);
+
+      console.log("Campaign API Response:", response);
+
+      setCampaigns(
+        Array.isArray(response.data?.data)
+          ? response.data.data
+          : Array.isArray(response.data)
+            ? response.data
+            : []
+      );
     } catch (err) {
       addToast({
         title: 'Error Loading Campaigns',
@@ -142,10 +151,10 @@ export default function CampaignsPage() {
           <div>
             <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
               <Megaphone className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-              Campaign Management (Real Database API)
+              Campaign Management
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Connected to <code>GET /campaign/</code> & <code>POST /campaign/</code>
+              Create and manage public awareness campaigns.
             </p>
           </div>
 
@@ -209,17 +218,15 @@ export default function CampaignsPage() {
             <div className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-400'
-                }`}
+                className={`p-1.5 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-400'
+                  }`}
               >
                 <LayoutGrid className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('table')}
-                className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-400'
-                }`}
+                className={`p-1.5 rounded-lg transition-colors ${viewMode === 'table' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-400'
+                  }`}
               >
                 <List className="w-4 h-4" />
               </button>

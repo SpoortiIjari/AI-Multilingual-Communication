@@ -37,7 +37,7 @@ export default function UserManagementPage() {
     full_name: '',
     phone: '',
     email: '',
-    district: 'Central HQ',
+    district: '',
     language: 'Hindi',
     category: 'Officer'
   });
@@ -119,7 +119,7 @@ export default function UserManagementPage() {
           <div>
             <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
               <Users className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-              Audience & Officer Directory (GET /audience/)
+              Audience & Officer Directory
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Connected to backend database contacts endpoint <code>GET /audience/</code>
@@ -140,7 +140,7 @@ export default function UserManagementPage() {
                   full_name: '',
                   phone: '',
                   email: '',
-                  district: 'Central HQ',
+                  district: '',
                   language: 'Hindi',
                   category: 'Officer'
                 });
@@ -149,7 +149,7 @@ export default function UserManagementPage() {
               className="flex items-center space-x-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white text-xs font-bold shadow-lg shadow-blue-600/30"
             >
               <Plus className="w-4 h-4" />
-              <span>Add Member (POST /audience/)</span>
+              <span>Add Member </span>
             </button>
           </div>
         </div>

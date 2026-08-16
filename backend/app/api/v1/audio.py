@@ -1,5 +1,5 @@
-from fastapi import APIRouter
-
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
 from app.services.audio_service import generate_audio
 
 router = APIRouter(
@@ -13,7 +13,17 @@ def create_audio(
     text: str,
     language: str
 ):
-    return generate_audio(
-        text,
-        language
-    )
+    try:
+        filepath = generate_audio(text, language)
+
+        return FileResponse(
+            path=filepath,
+            media_type="audio/mpeg",
+            filename="generated_audio.mp3"
+        )
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Audio generation failed: {str(e)}"
+        )
