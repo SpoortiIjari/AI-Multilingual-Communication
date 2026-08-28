@@ -15,7 +15,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Shield,
-  Bot
+  Bot,
+  Brain
 } from 'lucide-react';
 
 export default function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMobile }) {
@@ -28,6 +29,7 @@ export default function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, o
     { label: 'Translation', path: '/translation', icon: Globe },
     { label: 'Broadcast', path: '/broadcast', icon: Radio },
     { label: 'Analytics', path: '/analytics', icon: BarChart3 },
+    { label: 'Feedback & Sentiment', path: '/feedback', icon: Brain, badge: 'AI' },
     { label: 'Emergency Alert', path: '/emergency', icon: AlertTriangle, dangerBadge: 'LIVE' },
     { label: 'User Directory', path: '/users', icon: Users },
     { label: 'Settings', path: '/settings', icon: Settings },

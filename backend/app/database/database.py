@@ -1,7 +1,14 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from dotenv import load_dotenv
 
-DATABASE_URL = "postgresql://postgres:udaykavitha@localhost:5432/ai_multilingual"
+load_dotenv()
+
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql://postgres:postgres@localhost:5432/ai_multilingual"
+)
 
 engine = create_engine(DATABASE_URL)
 
@@ -10,3 +17,4 @@ SessionLocal = sessionmaker(
     autoflush=False,
     bind=engine
 )
+

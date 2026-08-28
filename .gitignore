@@ -20,3 +20,12 @@ node_modules/
 Thumbs.db
 
 backend/app/audio/alerts/*.mp3
+
+# Test databases
+backend/test_channels.db
+backend/test_feedback.db
+backend/test_schedules.db
+backend/test_tracking.db
+
+# Local Git backup
+.git - Copy/

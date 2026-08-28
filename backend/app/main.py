@@ -1,28 +1,39 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from app.database.database import engine
 from app.database.base import Base
-from app.models.user import User
-from app.api.v1 import users
+
+# Models for SQLAlchemy Table Auto-Creation
 from app.models.user import User
 from app.models.audience import Audience
 from app.models.campaign import Campaign
-from app.api.v1 import audience
-from app.api.v1 import campaigns
 from app.models.notification import Notification
-from app.api.v1 import notifications
-from app.api.v1 import delivery
 from app.models.translation import Translation
-from app.api.v1 import translation
-from app.api.v1 import audio
-from app.api.v1 import analytics
 from app.models.feedback import Feedback
-from app.api.v1 import feedback
 from app.models.template import Template
-from app.api.v1 import templates
-from fastapi.middleware.cors import CORSMiddleware
-from app.api.v1 import dashboard
-from app.api.v1 import ai
-from app.api.v1 import compliance
+from app.models.channel import ChannelConfig, ChannelDeliveryLog, WebBroadcast
+from app.models.schedule import CampaignSchedule
+
+# API Routers
+from app.api.v1 import (
+    users,
+    audience,
+    campaigns,
+    notifications,
+    delivery,
+    translation,
+    audio,
+    analytics,
+    feedback,
+    templates,
+    dashboard,
+    ai,
+    compliance,
+    channels,
+    schedules,
+    tracking
+)
 
 Base.metadata.create_all(bind=engine)
 
@@ -30,6 +41,7 @@ app = FastAPI(
     title="AI-Based Multilingual Mass Communication API",
     version="1.0.0"
 )
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -40,6 +52,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 app.include_router(users.router)
 app.include_router(audience.router)
 app.include_router(campaigns.router)
@@ -53,6 +66,22 @@ app.include_router(templates.router)
 app.include_router(dashboard.router)
 app.include_router(ai.router)
 app.include_router(compliance.router)
+app.include_router(channels.router)
+app.include_router(schedules.router)
+app.include_router(tracking.router)
+
+
+@app.on_event("startup")
+def start_scheduler_background_thread():
+    """Start automated campaign background scheduler and run DB migrations on app startup."""
+    try:
+        from app.database.migrate import run_migrations
+        run_migrations()
+    except Exception as e:
+        print(f"[Startup Migration Error]: {e}")
+
+    from app.services.scheduler_service import start_background_scheduler
+    start_background_scheduler()
 
 
 @app.get("/")

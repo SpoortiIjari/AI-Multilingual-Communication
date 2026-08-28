@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
@@ -13,6 +13,7 @@ import AiGeneratorPage from './pages/AiGeneratorPage';
 import TranslationPage from './pages/TranslationPage';
 import BroadcastPage from './pages/BroadcastPage';
 import AnalyticsPage from './pages/AnalyticsPage';
+import FeedbackDashboardPage from './pages/FeedbackDashboardPage';
 import EmergencyPage from './pages/EmergencyPage';
 import UserManagementPage from './pages/UserManagementPage';
 import SettingsPage from './pages/SettingsPage';
@@ -48,7 +49,10 @@ function App() {
               <Route path="/ai-generator" element={<AiGeneratorPage />} />
               <Route path="/translation" element={<TranslationPage />} />
               <Route path="/broadcast" element={<BroadcastPage />} />
+              <Route path="/schedule" element={<BroadcastPage />} />
               <Route path="/analytics" element={<AnalyticsPage />} />
+              <Route path="/feedback" element={<FeedbackDashboardPage />} />
+
               <Route path="/emergency" element={<EmergencyPage />} />
               <Route path="/users" element={<UserManagementPage />} />
               <Route path="/settings" element={<SettingsPage />} />

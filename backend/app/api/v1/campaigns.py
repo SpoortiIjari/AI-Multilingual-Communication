@@ -102,3 +102,24 @@ def create_from_template(
         request,
         current_user
     )
+
+
+@router.post("/send-multi-channel")
+def send_multi_channel_campaign(
+    request: dict,
+    db: Session = Depends(get_db)
+):
+    from app.services.channels.multi_channel_service import send_multi_channel_campaign
+    campaign_id = request.get("campaign_id")
+    channels = request.get("channels", [])
+    recipient_info = {
+        "email": request.get("recipient_email"),
+        "phone": request.get("recipient_phone")
+    }
+    return send_multi_channel_campaign(
+        db=db,
+        campaign_id=campaign_id,
+        selected_channels=channels,
+        recipient_info=recipient_info
+    )
+

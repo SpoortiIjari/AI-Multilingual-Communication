@@ -5,7 +5,9 @@ import AppLayout from '../layouts/AppLayout';
 import StatCard from '../components/common/StatCard';
 import IndiaMap from '../components/common/IndiaMap';
 import SkeletonLoader from '../components/common/SkeletonLoader';
+import WebBroadcastBanner from '../components/common/WebBroadcastBanner';
 import { analyticsAPI, campaignAPI, notificationAPI } from '../services/api';
+
 import { useNotifications } from '../context/NotificationContext';
 import {
   Megaphone,
@@ -74,6 +76,9 @@ export default function DashboardPage() {
   return (
     <AppLayout>
       <div className="space-y-6">
+        {/* Live Web Broadcast Announcement Banner */}
+        <WebBroadcastBanner />
+
         {/* Welcome Header */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gradient-to-r from-blue-900/10 via-slate-900/5 to-cyan-900/10 dark:from-slate-900 dark:to-slate-850 p-6 rounded-3xl border border-blue-200/50 dark:border-slate-800">
           <div>

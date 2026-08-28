@@ -50,6 +50,13 @@ export const authAPI = {
   getAdminDashboard: () => api.get('/admin')
 };
 
+export const userAPI = {
+  getAll: () => api.get('/users/'),
+  create: (data) => api.post('/users/', data),
+  update: (id, data) => api.put(`/users/${id}`, data),
+  delete: (id) => api.delete(`/users/${id}`)
+};
+
 // ===============================
 // Campaign APIs
 // ===============================
@@ -185,15 +192,78 @@ export const templateAPI = {
 };
 
 // ===============================
-// Feedback APIs
+// Feedback & Sentiment APIs
 // ===============================
 
 export const feedbackAPI = {
   create: (data) =>
     api.post('/feedback/', data),
 
-  getAll: () =>
-    api.get('/feedback/')
+  getAll: (params = {}) =>
+    api.get('/feedback/', { params }),
+
+  getAnalytics: (params = {}) =>
+    api.get('/feedback/analytics', { params }),
+
+  reanalyze: () =>
+    api.post('/feedback/reanalyze')
+};
+
+// ===============================
+// Multi-Channel APIs
+// ===============================
+
+export const channelAPI = {
+  getConfig: () => api.get('/channels/config'),
+
+  updateConfig: (key, data) => api.patch(`/channels/config/${key}`, data),
+
+  testChannel: (channels = []) => api.post('/channels/test', { channels }),
+
+  sendMultiChannel: (data) => api.post('/channels/send', data),
+
+  getWebBroadcasts: () => api.get('/channels/web-broadcasts')
+};
+
+// ===============================
+// Schedule APIs
+// ===============================
+
+export const scheduleAPI = {
+  getAll: () => api.get('/schedules/'),
+
+  getById: (id) => api.get(`/schedules/${id}`),
+
+  create: (data) => api.post('/schedules/', data),
+
+  update: (id, data) => api.put(`/schedules/${id}`, data),
+
+  delete: (id) => api.delete(`/schedules/${id}`),
+
+  cancel: (id) => api.post(`/schedules/${id}/cancel`),
+
+  execute: (id) => api.post(`/schedules/${id}/execute`)
+};
+
+// ===============================
+// Delivery Tracking & Engagement APIs
+// ===============================
+
+export const trackingAPI = {
+  getMetrics: (campaignId = null) =>
+    api.get('/tracking/metrics', { params: campaignId ? { campaign_id: campaignId } : {} }),
+
+  getLogs: (params = {}) =>
+    api.get('/tracking/logs', { params }),
+
+  retryLog: (logId) =>
+    api.post(`/tracking/retry/${logId}`),
+
+  retryAllFailed: (campaignId = null) =>
+    api.post('/tracking/retry-all-failed', null, { params: campaignId ? { campaign_id: campaignId } : {} }),
+
+  simulateEvent: (logId, eventType) =>
+    api.post('/tracking/simulate-event', null, { params: { log_id: logId, event_type: eventType } })
 };
 
 export default api;

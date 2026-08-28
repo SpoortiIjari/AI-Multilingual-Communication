@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -45,14 +45,20 @@ export default function LoginPage({ initialMode = 'login' }) {
     { id: 'user', label: 'Public Citizen', icon: UserCheck }
   ];
 
+  const fillDemoCredentials = (demoEmail, demoPass) => {
+    setEmail(demoEmail);
+    setPassword(demoPass);
+  };
+
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    const cleanEmail = email.trim().toLowerCase();
     try {
       if (mode === 'register') {
         await register({
-          full_name: fullName,
-          email,
+          full_name: fullName.trim(),
+          email: cleanEmail,
           password,
           role: selectedRole
         });
@@ -63,7 +69,7 @@ export default function LoginPage({ initialMode = 'login' }) {
         });
         setMode('login');
       } else {
-        await login({ email, password });
+        await login({ email: cleanEmail, password });
         addToast({
           title: 'Authentication Successful',
           message: 'Connected to backend session.',
