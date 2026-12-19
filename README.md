@@ -536,10 +536,4 @@ Database & Supporting Services
 
 The project is maintained using Git and GitHub for version control and collaboration.
 
----
 
-# 📄 License
-
-Add the appropriate license here if one has been specified by your internship organization or project team.
-
-If no license has been provided, keep this section until the project requirements are finalized.
